@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+<body>
+
+<main>
+<section class="hero">
+<header class="navbar">
+    <div class="logo">
+        <img src="assets/img/logo.png" alt="FloraDesk">
+    </div>
+    <nav class="main-nav">
+        <a href="#storePage" class="nav-link active">Store</a>
+        <a href="#meteoPage" class="nav-link">Météo</a>
+    </nav>
+    </header>
+        <div class="hero-content">
+            <h1>Curating Nature<br>for Your Home.</h1>
+            <p>
+                Transform your living space into a sanctuary with our
+                handpicked collection of exotic indoor plants.
+                Discover the perfect green companion that reflects your style.
+            </p>
+            <a href="#storePage" class="hero-btn">Buy Now</a>
+        </div>
+        </section>
+        <section class="dashboard">
+            <nav class="dashboard-nav">
+                <div class="nav-item">
+                    <button class="nav-btn active" data-page="store"><i class="fa-solid fa-leaf"></i>Store</button>    
+                      <button class="add-btn">+ Ajouter</button>  
+                </div>
+                <button class="nav-btn" data-page="meteo"><i class="fa-solid fa-cloud-sun"></i>Météo</button>
+            </nav>
+            <section class="store-page" id="storePage">
+
+    <div class="store-heading">
+        <h2>Notre collection de plantes</h2>
+        <p>Trouvez la plante idéale pour votre espace.</p>
+    </div>
+
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fa-solid fa-leaf"></i>
+        </div>
+        <div>
+            <p>Références en stock</p>
+            <h3 id="totalReferences">0</h3>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fa-solid fa-boxes-stacked"></i>
+        </div>
+        <div>
+            <p>Unités en stock</p>
+            <h3 id="totalQuantity">0</h3>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fa-solid fa-wallet"></i>
+        </div>
+        <div>
+            <p>Valeur de l'inventaire</p>
+            <h3 id="totalValue">0 DH</h3>
+        </div>
+    </div>
+
+</div>
+
+
+    <aside class="store-sidebar">
+
+        <div class="sidebar-title">
+            <h3>Filtres</h3>
+            <span><i class="fa-solid fa-sliders"></i></span>
+        </div>
+
+        <div class="filter-group">
+            <h4>CATÉGORIES</h4>
+
+            <label>
+                <input type="checkbox" name="category" value="Aromatique">
+                Aromatique
+            </label>
+
+            <label>
+                <input type="checkbox" name="category" value="Plante d'intérieur">
+                Intérieur
+            </label>
+
+            <label>
+                <input type="checkbox" name="category" value="Succulente">
+                Succulente
+            </label>
+
+            <label>
+                <input type="checkbox" name="category" value="Plante ornementale">
+                Plante ornementale
+            </label>
+            <label><input type="checkbox" name="category" value="Arbre fruitier"> Arbre fruitier</label>
+        </div>
+        <button class="reset-btn" id="resetFilters">
+            Réinitialiser les filtres
+        </button>
+
+    </aside>
+
+    <div class="store-content">
+
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="search" id="searchProducts"
+                placeholder="Rechercher une plante..."
+                aria-label="Rechercher une plante">
+        </div>
+
+        <div class="store-top">
+
+            <p id="productCount">0 produits</p>
+
+            <select id="sortProducts">
+                <option value="featured">En vedette</option>
+                <option value="price-asc">Prix croissant</option>
+                <option value="price-desc">Prix décroissant</option>
+                <option value="name">Nom A-Z</option>
+                <option value="stock-available">En stock</option>
+                <option value="stock-unavailable">Rupture de stock</option>
+            </select>
+
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+        <nav id="pagination" class="pagination" aria-label="Pagination des produits" hidden></nav>
+
+    </div>
+
+</section>
+            
+<section class="meteo-page" id="meteoPage" hidden>
+
+    <div class="meteo-heading">
+        <h2>Météo des villes</h2>
+        <p>Découvrez les conditions météorologiques de votre ville.</p>
+    </div>
+
+    <div class="city-search">
+        <input
+            type="text"
+            id="cityInput"
+            placeholder="Entrez le nom d'une ville..."
+        >
+
+        <button type="button" id="searchWeather">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Rechercher
+        </button>
+    </div>
+
+    <p id="weatherError"></p>
+
+    <div class="weather-result" id="weatherResult" hidden>
+        <div class="weather-condition">
+            <i id="weatherIcon" class="fa-solid fa-sun"></i>
+            <p id="weatherDescription"></p>
+        </div>
+
+        <h3 id="weatherCity"></h3>
+
+        <div class="weather-condition">
+            <span id="weatherIcon"></span>
+            <h2 id="weatherDescription"></h2>
+        </div>
+
+        <div class="weather-temperature">
+            <span id="temperature"></span> C
+        </div>
+
+        <div class="weather-details">
+            <div>
+                <i class="fa-solid fa-droplet"></i>
+                <p>Humidité</p>
+                <strong id="humidity"></strong>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-wind"></i>
+                <p>Vent</p>
+                <strong id="windSpeed"></strong>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-cloud-rain"></i>
+                <p>Précipitations</p>
+                <strong id="precipitation"></strong>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+        </section>
+    </main>
+    <dialog id="plantModal" class="plant-modal" aria-labelledby="modalTitle">
+        <div class="modal-heading"><h2 id="modalTitle">Ajouter une plante</h2><button type="button" id="closeModal" aria-label="Fermer"><i class="fa-sharp fa-regular fa-circle-xmark"></i></button></div>
+        <form id="plantForm">
+            <label>Nom<input name="name" required maxlength="120"></label>
+            <label>Nom scientifique<input name="scientificName" required maxlength="120"></label>
+            <label>Catégorie<select name="category" required></select></label>
+            <label>Exposition<select name="exposition" required></select></label>
+            <label>Arrosage<select name="watering" required></select></label>
+            <label>Quantité<input name="quantity" type="number" min="0" step="1" required></label>
+            <label>Prix (DH)<input name="price" type="number" min="0" step="0.01" required></label>
+            <label>URL de l'image<input name="image" type="url" required></label>
+            <div class="modal-actions"><button type="button" id="cancelModal">Annuler</button><button type="submit" id="savePlant">Ajouter</button></div>
+        </form>
+    </dialog>
+    <script src="js/scripts.js"></script>
+    <script src="js/meteo.js"></script>
+</body>
+
+</html>
