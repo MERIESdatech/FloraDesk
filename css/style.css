@@ -128,58 +128,14 @@ body {
 
 .store-page {
     display: grid;
-    grid-template-columns: 225px 1fr;
-    gap: 45px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
     padding-top: 45px;
     color: #243326;
 }
 
-.store-sidebar {
-    width: 100%;
-}
-
-.filter-group {
-    padding-bottom: 25px;
-    margin-bottom: 25px;
-    border-bottom: 1px solid #ded8c9;
-}
-
-.filter-group h4 {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
-}
-
-.filter-group label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    margin-bottom: 14px;
-    cursor: pointer;
-}
-
-.filter-group input[type="checkbox"] {
-    width: 15px;
-    height: 15px;
-    accent-color: #425b42;
-}
-
-.filter-group input[type="range"] {
-    width: 100%;
-    accent-color: #425b42;
-}
-
-.price-range {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 15px;
-    font-size: 11px;
-    color: #777;
-}
-
 .store-content {
+    width: 100%;
     min-width: 0;
 }
 
@@ -206,7 +162,7 @@ body {
 
 .products-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 40px 30px;
 }
 
@@ -226,14 +182,6 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-}
-
-.product-category {
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: #777;
-    text-transform: uppercase;
-    margin-bottom: 9px;
 }
 
 .product-card h3 {
@@ -294,7 +242,7 @@ body {
 
 .store-page {
     display: grid;
-    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 30px;
     padding-top: 40px;
     align-items: start;
@@ -316,88 +264,6 @@ body {
 .store-heading p {
     font-size: 14px;
     color: #858d80;
-}
-
-.store-sidebar {
-    background: #fff;
-    padding: 25px;
-    border: 1px solid #e0e5db;
-    border-radius: 14px;
-    height: fit-content;
-}
-
-.sidebar-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 20px;
-    margin-bottom: 25px;
-    border-bottom: 1px solid #e0e5db;
-}
-
-.sidebar-title h3 {
-    font-size: 18px;
-    font-weight: 600;
-    color: #315c38;
-}
-
-.sidebar-title span {
-    color: #315c38;
-    font-size: 22px;
-}
-
-.filter-group {
-    padding-bottom: 20px;
-    margin-bottom: 25px;
-    border-bottom: 1px solid #e0e5db;
-}
-
-.filter-group h4 {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    color: #7c8978;
-    margin-bottom: 20px;
-}
-
-.filter-group label {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 13px;
-    padding: 9px;
-    margin-bottom: 5px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.filter-group label:hover {
-    background: #edf3e9;
-    color: #315c38;
-}
-
-.filter-group input[type="checkbox"] {
-    width: 17px;
-    height: 17px;
-    accent-color: #315c38;
-    cursor: pointer;
-}
-
-.reset-btn {
-    width: 100%;
-    padding: 12px;
-    background: transparent;
-    border: 1px solid #315c38;
-    border-radius: 8px;
-    color: #315c38;
-    font-family: inherit;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.reset-btn:hover {
-    background: #315c38;
-    color: white;
 }
 
 .search-box {
@@ -432,6 +298,7 @@ body {
 }
 
 .store-content {
+    width: 100%;
     min-width: 0;
 }
 
@@ -461,7 +328,7 @@ body {
 
 .products-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 25px;
 }
 
@@ -475,16 +342,6 @@ body {
 
 .product-image {
     border-radius: 8px;
-}
-
-.product-stock {
-    font-size: 11px;
-    color: #417849;
-    margin-top: 10px;
-}
-
-.product-stock.out-of-stock {
-    color: #b44d43;
 }
 
 .pagination {
@@ -873,6 +730,7 @@ body {
     margin-bottom: 12px;
 }
 
+.weather-condition i,
 .weather-condition span {
     font-size: 42px;
     color: #bd9853;
@@ -1008,8 +866,8 @@ select {
     }
 
     .store-page {
-        grid-template-columns: 220px minmax(0, 1fr);
-        gap: 22px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
     }
 
     .products-grid {
@@ -1106,11 +964,6 @@ select {
     .store-heading h2,
     .meteo-heading h2 {
         font-size: clamp(26px, 5vw, 32px);
-    }
-
-    .store-sidebar {
-        width: 100%;
-        padding: 20px;
     }
 
     .stats-grid {
@@ -1230,11 +1083,7 @@ select {
         line-height: 1.35;
     }
 
-    .product-category {
-        font-size: 8px;
-    }
-
-    .product-price {
+.product-price {
         font-size: 13px;
     }
 

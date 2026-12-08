@@ -38,7 +38,7 @@
         <section class="dashboard">
             <nav class="dashboard-nav">
                 <div class="nav-item">
-                    <button class="nav-btn active" data-page="store"><i class="fa-solid fa-leaf"></i>Store</button>    
+                    <button class="nav-btn active" data-page="store" ><i class="fa-solid fa-leaf"></i>Store</button>    
                       <button class="add-btn">+ Ajouter</button>  
                 </div>
                 <button class="nav-btn" data-page="meteo"><i class="fa-solid fa-cloud-sun"></i>Météo</button>
@@ -85,43 +85,6 @@
 
 </div>
 
-
-    <aside class="store-sidebar">
-
-        <div class="sidebar-title">
-            <h3>Filtres</h3>
-            <span><i class="fa-solid fa-sliders"></i></span>
-        </div>
-
-        <div class="filter-group">
-            <h4>CATÉGORIES</h4>
-
-            <label>
-                <input type="checkbox" name="category" value="Aromatique">
-                Aromatique
-            </label>
-
-            <label>
-                <input type="checkbox" name="category" value="Plante d'intérieur">
-                Intérieur
-            </label>
-
-            <label>
-                <input type="checkbox" name="category" value="Succulente">
-                Succulente
-            </label>
-
-            <label>
-                <input type="checkbox" name="category" value="Plante ornementale">
-                Plante ornementale
-            </label>
-            <label><input type="checkbox" name="category" value="Arbre fruitier"> Arbre fruitier</label>
-        </div>
-        <button class="reset-btn" id="resetFilters">
-            Réinitialiser les filtres
-        </button>
-
-    </aside>
 
     <div class="store-content">
 
@@ -178,20 +141,15 @@
     <p id="weatherError"></p>
 
     <div class="weather-result" id="weatherResult" hidden>
-        <div class="weather-condition">
-            <i id="weatherIcon" class="fa-solid fa-sun"></i>
-            <p id="weatherDescription"></p>
-        </div>
-
         <h3 id="weatherCity"></h3>
 
         <div class="weather-condition">
-            <span id="weatherIcon"></span>
+            <i id="weatherIcon" class="fa-solid fa-sun"></i>
             <h2 id="weatherDescription"></h2>
         </div>
 
         <div class="weather-temperature">
-            <span id="temperature"></span> C
+            <span id="temperature"></span> °C
         </div>
 
         <div class="weather-details">
@@ -234,8 +192,7 @@
             <div class="modal-actions"><button type="button" id="cancelModal">Annuler</button><button type="submit" id="savePlant">Ajouter</button></div>
         </form>
     </dialog>
-    <script src="js/scripts.js"></script>
-    <script src="js/meteo.js"></script>
+    <script type="module" src="js/app.js"></script>
 </body>
 
 </html>
