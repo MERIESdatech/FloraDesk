@@ -118,6 +118,14 @@ function createPlantCard(plant, onEdit, onDelete) {
     const title = document.createElement("h3");
     title.textContent = plant.name;
 
+    const stock = document.createElement("p");
+    stock.className = "stock-count";
+    const stockLabel = document.createElement("span");
+    stockLabel.textContent = "Stock : ";
+    const stockValue = document.createElement("strong");
+    stockValue.textContent = `${plant.quantity} unité${plant.quantity > 1 ? "s" : ""}`;
+    stock.append(stockLabel, stockValue);
+
     const bottom = document.createElement("div");
     bottom.className = "product-bottom";
 
@@ -136,7 +144,7 @@ function createPlantCard(plant, onEdit, onDelete) {
 
     actions.append(editButton, deleteButton);
     bottom.append(price, actions);
-    card.append(imageContainer, title, bottom);
+    card.append(imageContainer, title, stock, bottom);
 
     return card;
 }

@@ -100,26 +100,53 @@ body {
     font-weight: 600;
 }
 
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-item {
+    position: relative;
+}
+
 .add-btn {
     position: absolute;
-    top: 35px;
-    left: 0;
-    padding: 8px 15px;
+    left: 50%;
+    top: calc(100% + 8px);
+    transform: translate(-50%, -4px);
+    z-index: 20;
+    padding: 9px 16px;
     background: #315c38;
     color: white;
-    border: none;
-    border-radius: 7px;
+    border: 1px solid #315c38;
+    border-radius: 8px;
     font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
+    white-space: nowrap;
     opacity: 0;
     visibility: hidden;
-    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity .2s ease, visibility .2s ease, transform .2s ease, background .2s ease;
 }
 
 .nav-item:hover .add-btn,
 .nav-item:focus-within .add-btn {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+
+.add-btn:hover {
+    background: #24482c;
+}
+
+.add-btn:disabled {
+    opacity: .6;
+    cursor: wait;
 }
 
 [hidden] {
@@ -1152,5 +1179,37 @@ select {
 
     .weather-details {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* Ajustements du bouton Ajouter et de l'affichage du stock */
+.dashboard-nav .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.stock-count {
+    margin-top: 8px;
+    color: #687568;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.stock-count strong {
+    color: #315c38;
+    font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    .dashboard-nav .nav-item {
+        gap: 8px;
+    }
+
+    .add-btn {
+        padding: 8px 11px;
+        font-size: 12px;
+        left: 50%;
     }
 }

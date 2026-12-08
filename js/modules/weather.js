@@ -5,6 +5,7 @@ const weatherError = document.querySelector("#weatherError");
 const weatherIcon = document.querySelector("#weatherIcon");
 
 const configUrl = "https://raw.githubusercontent.com/MERIESdatech/FloraDesk-meteo_data/refs/heads/main/db.json";
+const weatherStorageKey = "floradesk-weather";
 let weatherConfig = null;
 
 export function startWeather() {
@@ -15,6 +16,8 @@ export function startWeather() {
             searchWeather();
         }
     });
+
+    restoreSavedWeather();
 }
 
 async function getWeatherConfig() {
@@ -48,7 +51,10 @@ async function searchWeather() {
         const config = await getWeatherConfig();
         const cityData = await findCity(city);
         const weatherData = await getCurrentWeather(cityData);
-        showWeather(cityData, weatherData, config);
+        const savedWeather = buildWeatherView(cityData, weatherData, config);
+        showWeather(savedWeather);
+        localStorage.setItem(weatherStorageKey, JSON.stringify(savedWeather));
+        cityInput.value = cityData.name;
         weatherError.textContent = "";
     } catch (error) {
         showError(error.message);
@@ -86,20 +92,52 @@ async function getCurrentWeather(city) {
     return data.current;
 }
 
-function showWeather(city, current, config) {
-    const description = config.weatherDescriptions[current.weather_code]
-        || "État météo inconnu";
-    const icon = config.weatherIcons[current.weather_code] || "fa-cloud";
+function buildWeatherView(city, current, config) {
+    return {
+        cityName: `${city.name}, ${city.country}`,
+        description: config.weatherDescriptions[current.weather_code] || "État météo inconnu",
+        icon: config.weatherIcons[current.weather_code] || "fa-cloud",
+        temperature: current.temperature_2m,
+        humidity: current.relative_humidity_2m,
+        windSpeed: current.wind_speed_10m,
+        precipitation: current.precipitation
+    };
+}
 
-    weatherIcon.className = `fa-solid ${icon}`;
-    document.querySelector("#weatherCity").textContent = `${city.name}, ${city.country}`;
-    document.querySelector("#weatherDescription").textContent = description;
-    document.querySelector("#temperature").textContent = current.temperature_2m;
-    document.querySelector("#humidity").textContent = `${current.relative_humidity_2m} %`;
-    document.querySelector("#windSpeed").textContent = `${current.wind_speed_10m} km/h`;
-    document.querySelector("#precipitation").textContent = `${current.precipitation} mm`;
+function showWeather(weather) {
+    weatherIcon.className = `fa-solid ${weather.icon}`;
+    document.querySelector("#weatherCity").textContent = weather.cityName;
+    document.querySelector("#weatherDescription").textContent = weather.description;
+    document.querySelector("#temperature").textContent = weather.temperature;
+    document.querySelector("#humidity").textContent = `${weather.humidity} %`;
+    document.querySelector("#windSpeed").textContent = `${weather.windSpeed} km/h`;
+    document.querySelector("#precipitation").textContent = `${weather.precipitation} mm`;
 
     weatherResult.hidden = false;
+}
+
+function restoreSavedWeather() {
+    try {
+        const savedWeather = localStorage.getItem(weatherStorageKey);
+
+        if (!savedWeather) {
+            return;
+        }
+
+        const weather = JSON.parse(savedWeather);
+
+        if (
+            weather &&
+            typeof weather.cityName === "string" &&
+            typeof weather.temperature !== "undefined"
+        ) {
+            showWeather(weather);
+            cityInput.value = weather.cityName.split(",")[0];
+        }
+    } catch (error) {
+        localStorage.removeItem(weatherStorageKey);
+        console.error("Impossible de restaurer les données météo sauvegardées.", error);
+    }
 }
 
 function showError(message) {
