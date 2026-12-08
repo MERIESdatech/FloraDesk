@@ -1,0 +1,11 @@
+export const storePage = document.querySelector("#storePage");
+export const meteoPage = document.querySelector("#meteoPage");
+export const navButtons = document.querySelectorAll(".nav-btn");
+export const productsGrid = document.querySelector("#productsGrid");
+export const productCount = document.querySelector("#productCount");
+export const searchProducts = document.querySelector("#searchProducts");
+export const sortProducts = document.querySelector("#sortProducts");
+export const plantModal = document.querySelector("#plantModal");
+export const plantForm = document.querySelector("#plantForm");
+export const addButton = document.querySelector(".add-btn");
+export const pagination = document.querySelector("#pagination");
